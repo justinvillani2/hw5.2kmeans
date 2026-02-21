@@ -1,0 +1,22 @@
+---
+title: "Part 1 Question 2"
+author: "Justin Villani"
+date: "2026-02-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Question 2 – Part 2
+
+In Part 2, I integrated my Shiny application into the R package `hw5.2kmeans`. The Shiny app is stored inside the package under 'inst/shiny/app/app.R' 
+
+Placing the app in the `inst/` directory ensures it is bundled with the package and can be located after installation.
+
+The Shiny server code uses the exported package functions instead of calling `kmeans()` directly. Specifically, clustering is performed using `kmeans_fit()` and the plot is produced using `kmeans_plot()`:
+
+```r
+fit <- hw5.2kmeans::kmeans_fit(dat(), k = input$k, nstart = 25, seed = 1)
+hw5.2kmeans::kmeans_plot(dat(), fit())
